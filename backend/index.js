@@ -1,12 +1,16 @@
+
 require("dotenv").config();
 
-console.log("API Key loaded:", !!process.env.API_FOOTBALL_KEY);
-
 const express = require("express");
+const cors = require("cors");
 const main_api_R = require("./routers/main_api_R");
 
 const app = express();
 const PORT = 7465;
+
+app.use(cors({
+    origin: "http://localhost:5173"
+}));
 
 app.use(express.json());
 
