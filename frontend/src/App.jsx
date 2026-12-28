@@ -1,11 +1,9 @@
-import LeaguesList from "./_Features/Leagues/LeaguesList";
+import { RouterProvider } from "react-router";
+import router from "./Routers/main_R";
 
 function App() {
     return (
-        <div>
-            <h1>KickOff</h1>
-            <LeaguesList />
-        </div>
+        <RouterProvider router={router} />
     );
 }
 

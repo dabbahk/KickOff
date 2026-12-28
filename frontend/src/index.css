@@ -50,3 +50,10 @@ h1 {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+a.league-card {
+    text-decoration: none;
+    color: white;
+    cursor: pointer;
+}
+  

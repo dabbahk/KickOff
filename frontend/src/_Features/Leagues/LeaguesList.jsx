@@ -1,4 +1,4 @@
-
+import { Link } from "react-router";
 import { useState, useEffect } from "react";
 import { GetLeagues } from "./apiLeagues";
 
@@ -23,21 +23,27 @@ function LeaguesList() {
         return <h2>Error loading leagues</h2>;
     }
 
-    return (
-        <div>
-            <h2>Football Leagues</h2>
+   
+return (
+    <div>
+        <h2>Football Leagues</h2>
 
-            <div className="leagues-container">
-                {leagues.map(league => (
-                    <div className="league-card" key={league.id}>
-                        <img src={league.logo} alt={league.name} />
-                        <h3>{league.name}</h3>
-                        <p>{league.country}</p>
-                    </div>
-                ))}
-            </div>
+        <div className="leagues-container">
+            {leagues.map(league => (
+                <Link
+                    to={`/teams/${league.id}`}
+                    className="league-card"
+                    key={league.id}
+                >
+                    <img src={league.logo} alt={league.name} />
+                    <h3>{league.name}</h3>
+                    <p>{league.country}</p>
+                </Link>
+            ))}
         </div>
-    );
+    </div>
+);
+
 }
 
 export default LeaguesList;
