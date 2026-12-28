@@ -27,13 +27,15 @@ function LeaguesList() {
         <div>
             <h2>Football Leagues</h2>
 
-            {leagues.map(league => (
-                <div key={league.id}>
-                    <img src={league.logo} alt={league.name} width="80" />
-                    <h3>{league.name}</h3>
-                    <p>{league.country}</p>
-                </div>
-            ))}
+            <div className="leagues-container">
+                {leagues.map(league => (
+                    <div className="league-card" key={league.id}>
+                        <img src={league.logo} alt={league.name} />
+                        <h3>{league.name}</h3>
+                        <p>{league.country}</p>
+                    </div>
+                ))}
+            </div>
         </div>
     );
 }
